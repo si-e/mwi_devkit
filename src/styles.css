@@ -49,7 +49,9 @@ h2 { font-size:16px; margin:10px 0 8px; color:var(--text-muted); }
 .connection-status { font-size:12px; color:var(--text-muted); padding:2px 8px; border-radius:3px; background:var(--conn-bg); }
 
 /* Global Buff */
-.global-buff-section { padding:8px 20px 0 20px; }
+.global-buff-section { --buff-label-w:64px; padding:8px 20px 0 20px; }
+/* 全局加成项与下方公会建筑项左对齐：缩进 = 建筑分组标签宽度 + 行内 gap */
+.global-buff-bar:not(.is-stacked) { padding-left:calc(var(--buff-label-w) + 10px); }
 .global-buff-section h3 { font-size:13px; font-weight:600; margin:0 0 6px 0; color:var(--text-muted); display:flex; align-items:center; gap:6px; }
 .global-buff-hint { font-size:11px; color:var(--text-faint); font-weight:400; cursor:help; }
 .global-buff-hint::before { content:'ℹ'; display:inline-block; width:14px; height:14px; line-height:14px; text-align:center; border:1px solid var(--border); border-radius:50%; }
@@ -76,22 +78,21 @@ h2 { font-size:16px; margin:10px 0 8px; color:var(--text-muted); }
 .global-buff-item.is-life { border-color:var(--border); }
 .global-buff-item.is-combat { opacity:.8; }
 .global-buff-tag { font-size:10px; line-height:1; color:var(--accent); border:1px solid var(--accent); border-radius:3px; padding:2px 4px; }
-.global-buff-group-label { font-size:11px; color:var(--text-faint); flex:0 0 auto; width:64px; padding-top:6px; text-align:right; }
+.global-buff-group-label { font-size:11px; color:var(--text-faint); flex:0 0 auto; width:var(--buff-label-w); padding-top:6px; text-align:right; }
 .global-buff-subhint { font-size:11px; font-weight:400; color:var(--text-faint); }
 
 /* Trial Config */
 .trial-section { padding:10px 20px; }
 .trial-head { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin:10px 0 8px; }
 .trial-head h2 { margin:0; }
+/* 第 1 行：4 张生活试炼卡 */
 .trial-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-/* 「未分配成员」与 4 张试炼卡同一行，作为较窄的第 5 块（卡片宽度只略微变窄） */
-.trial-cards.has-unassigned { grid-template-columns:repeat(4,minmax(0,1fr)) 200px; }
-@media(max-width:1280px){
-  .trial-cards.has-unassigned { grid-template-columns:repeat(4,minmax(0,1fr)); }
-  .trial-cards.has-unassigned .unassigned-panel { grid-column:1/-1; }
-}
-@media(max-width:1000px){ .trial-cards, .trial-cards.has-unassigned{grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media(max-width:600px){ .trial-cards, .trial-cards.has-unassigned{grid-template-columns:1fr;} }
+@media(max-width:1000px){ .trial-cards{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:600px){ .trial-cards{grid-template-columns:1fr;} }
+/* 第 2 行：2 张战斗试炼卡 + 第 3 列「未分配成员」栏（与试炼卡等宽、等高） */
+.combat-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:12px; }
+@media(max-width:1000px){ .combat-row{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:600px){ .combat-row{grid-template-columns:1fr;} }
 .trial-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px; }
 .trial-card-header { display:flex; align-items:center; gap:8px; }
 .trial-skill-icon { width:40px; height:40px; cursor:pointer; border:2px solid transparent; border-radius:6px; transition:border-color .15s; background:var(--icon-tile); }
@@ -106,23 +107,29 @@ h2 { font-size:16px; margin:10px 0 8px; color:var(--text-muted); }
 .trial-max-hint { font-size:10px; color:var(--text-faint); border:1px solid var(--border); border-radius:3px; padding:1px 4px; }
 .trial-member-list { max-height:100px; overflow-y:auto; border:1px solid var(--list-border); border-radius:4px; padding:4px; background:var(--list-bg); font-size:12px; }
 .trial-member-list:empty::after { content:attr(data-empty); color:var(--text-faint); display:block; text-align:center; padding:10px; }
-/* 试炼成员列表（有表头）：成员 / 等级 / 工作量；表头固定，只有行列表滚动 */
+/* 试炼成员列表（有表头）：生活 = 成员 / 生活等级 / 工作量；战斗 = 成员 / 战斗等级 / 定位 */
 .trial-member-list.has-head { display:flex; flex-direction:column; max-height:none; overflow:hidden; padding:0; }
-.tml-head, .tml-row { display:grid; grid-template-columns:minmax(0,1fr) 40px 64px; align-items:center; gap:4px; }
+.tml-head, .tml-row { display:grid; grid-template-columns:minmax(0,1fr) 56px 64px; align-items:center; gap:4px; }
 .tml-head { padding:3px 6px; font-size:10px; font-weight:600; color:var(--text-faint); border-bottom:1px solid var(--list-border); background:var(--table-header); }
 .tml-head .ml { color:var(--text-faint); }
-.tml-head .tml-lv, .tml-head .tml-work { text-align:right; }
+.tml-head .tml-lv, .tml-head .tml-work, .tml-head .tml-pos { text-align:right; white-space:nowrap; }
 .tml-body { overflow-y:auto; max-height:96px; padding:2px 4px; }
 .tml-row { padding:2px 2px; border-radius:3px; }
 .tml-row:hover { background:var(--hover); }
 .tml-row .ml { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text-muted); }
 .tml-row .tml-lv { text-align:right; color:var(--text-faint); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .tml-row .tml-work { text-align:right; color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tml-row .tml-pos { text-align:right; color:var(--text-muted); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .trial-member-item { padding:2px 6px; border-radius:3px; display:flex; justify-content:space-between; }
 .trial-member-item:hover { background:var(--hover); }
 .trial-member-item .ml { color:var(--text-muted); }
 .trial-member-item .mr { color:var(--text-faint); }
 .trial-result { font-size:11px; font-weight:600; color:var(--accent); padding-top:4px; border-top:1px solid var(--list-border); line-height:1.5; }
+/* 战斗试炼「定位」统计：与游戏报名界面同款的 4 行计数 */
+.combat-pos-stat { border:1px solid var(--list-border); border-radius:4px; background:var(--list-bg); padding:6px 8px; font-size:11px; line-height:1.5; }
+.cps-title { font-weight:700; color:var(--text-muted); margin-bottom:2px; }
+.cps-line { color:var(--text-muted); }
+.cps-line strong { color:var(--text); font-variant-numeric:tabular-nums; }
 /* 逐阶段时间表（100 → 当前最终等级，每 10 级一行）：表头固定在外，只有行列表滚动 */
 .trial-stages { border-top:1px dashed var(--list-border); padding-top:4px; font-size:11px; }
 .tstage-body { max-height:104px; overflow-y:auto; }
@@ -135,13 +142,15 @@ h2 { font-size:16px; margin:10px 0 8px; color:var(--text-muted); }
 .tstage-head .tstage-lv { color:var(--text-faint); font-weight:600; }
 .tstage-head .tstage-t { color:var(--text-faint); }
 
-/* 未分配成员（与试炼卡同排的窄块；名单样式与试炼卡里的成员列表一致） */
-.unassigned-panel { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px; min-width:0; }
-.unassigned-head { display:flex; flex-direction:column; gap:2px; }
-.unassigned-title { font-size:14px; font-weight:600; color:var(--text); }
+/* 未分配成员（战斗试炼行第 3 列，与试炼卡等宽等高；内部三段上下均分） */
+.unassigned-panel { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+.unassigned-seg { display:flex; flex-direction:column; gap:4px; min-width:0; flex:1 1 0; min-height:0; }
+.unassigned-seg + .unassigned-seg { border-top:1px solid var(--border); padding-top:8px; }
+.unassigned-head { display:flex; flex-direction:column; gap:2px; flex:none; }
+.unassigned-title { font-size:12px; font-weight:600; color:var(--text); }
 .unassigned-title .unassigned-num { color:var(--danger); }
-/* 未分配成员：名单固定高度内滚动（人多时不再把整块拉得超长） */
-.unassigned-panel .trial-member-list { flex:1 1 auto; min-height:60px; max-height:340px; overflow-y:auto; }
+/* 三段各自独立滚动，整栏高度与同排试炼卡一致 */
+.unassigned-panel .trial-member-list { flex:1 1 auto; min-height:0; overflow-y:auto; }
 
 /* Member Table */
 .member-section { padding:10px 20px; }
@@ -149,7 +158,7 @@ h2 { font-size:16px; margin:10px 0 8px; color:var(--text-muted); }
 table.member-table { border-collapse:collapse; width:max-content; min-width:100%; }
 table.member-table th, table.member-table td { border:1px solid var(--border); padding:4px 6px; text-align:center; white-space:nowrap; }
 table.member-table th { background:var(--table-header); font-size:11px; font-weight:600; color:var(--text-muted); position:sticky; top:0; z-index:5; }
-table.member-table th.assign-col { min-width:44px; }
+table.member-table th.assign-col { min-width:68px; }
 table.member-table th.name-col { min-width:150px; text-align:left; }
 table.member-table td.name-cell { text-align:left; }
 table.member-table td input { width:100%; border:1px solid transparent; background:transparent; font-size:13px; padding:2px 4px; border-radius:3px; color:var(--text); }
@@ -167,9 +176,16 @@ table.member-table td.topskill-cell { text-align:left; }
 .ts-tool { display:flex; align-items:center; }
 .ts-tool.is-none { width:16px; height:16px; border:1px dashed var(--border); border-radius:4px; }
 .ts-empty { color:var(--text-faint); font-size:12px; }
-/* 「主手」列：装备图标 + 强化角标（行内小号，与详情弹窗的 .equip-cell 区分开） */
-table.member-table th.mainhand-col { min-width:56px; }
-table.member-table td.mainhand-cell { text-align:center; }
+/* 「战斗专业」列：能力图标 / 战斗等级 / 主手 / 定位（不用 ts-chip 胶囊） */
+table.member-table th.combatspec-col { min-width:200px; text-align:left; }
+table.member-table td.combatspec-cell { text-align:left; }
+.cs-list { display:inline-flex; align-items:center; gap:5px; }
+.cs-style { display:inline-flex; align-items:center; margin-right:-3px; }
+.cs-style svg { display:block; flex:none; background:var(--icon-tile); border-radius:3px; }
+.cs-style.is-none { width:18px; height:18px; color:var(--text-faint); text-align:center; }
+.cs-lv { font-size:11px; font-weight:600; color:var(--text); min-width:28px; text-align:right; font-variant-numeric:tabular-nums; }
+.cs-mh { display:inline-flex; align-items:center; }
+.cs-pos { font-size:11px; padding:2px 3px; border:1px solid var(--border); border-radius:4px; background:var(--input-bg); color:var(--text); max-width:104px; }
 .mini-equip { position:relative; display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; vertical-align:middle; }
 .mini-equip svg { display:block; flex:none; }
 .mini-equip .mini-enh { position:absolute; top:-3px; left:-3px; background:var(--enhance-badge-bg); color:var(--enhance-badge-fg); font-size:9px; font-weight:700; border-radius:3px; padding:0 2px; line-height:12px; }
@@ -198,9 +214,11 @@ table.member-table td.mainhand-cell { text-align:center; }
 .life-stats .ls-sub { display:block; font-size:10px; font-weight:400; color:var(--text-faint); line-height:1.2; }
 .life-stats tr.is-zero td { color:var(--text-faint); }
 .life-stats tr.is-zero .ls-main { font-weight:400; }
-.detail-section { border-top:1px solid var(--border); padding-top:8px; }
-.detail-section:first-child { border-top:none; padding-top:0; }
+.detail-section { border-top:1px solid var(--border); padding-top:10px; margin-top:16px; }
+.detail-section:first-child { border-top:none; padding-top:0; margin-top:0; }
 .detail-section-title { font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:6px; cursor:help; }
+/* 装备区四个子标题：与区块标题同一套字体/配色，作为次级标题 */
+.detail-subtitle { font-size:11px; font-weight:600; color:var(--text-muted); margin:8px 0 6px; cursor:help; }
 /* 分组网格：每行最多 5 个；页面（或缩放）变窄时自动降到 4 / 3 / 2 个 */
 .detail-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
 .detail-grid.cols-5 { grid-template-columns:repeat(5,minmax(0,1fr)); }
@@ -242,12 +260,23 @@ table.member-table td.mainhand-cell { text-align:center; }
 .enh-pop-actions { display:flex; justify-content:space-between; gap:6px; }
 table.member-table tr:hover { background:var(--table-hover); }
 table.member-table td.assign-cell { font-weight:600; font-size:12px; }
-table.member-table td.assign-cell svg { width:22px; height:22px; background:var(--icon-tile); border-radius:4px; }
+table.member-table td.assign-cell svg { width:20px; height:20px; background:transparent; border-radius:3px; }
+/* 左：生活试炼图标；右：战斗试炼遭遇怪物图标。两套报名并列且互相独立 */
+.assign-pair { display:inline-flex; align-items:center; gap:5px; }
+.assign-life { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:4px; flex:0 0 auto; }
+.assign-combat { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:4px; flex:0 0 auto; }
+.assign-combat svg { width:20px; height:20px; display:block; }
 .assign-T1 { background:var(--assign-t1-bg); }
 .assign-T2 { background:var(--assign-t2-bg); }
 .assign-T3 { background:var(--assign-t3-bg); }
 .assign-T4 { background:var(--assign-t4-bg); }
-.assign-none { color:var(--text-faint); }
+.assign-C1 { background:var(--assign-t1-bg); color:var(--accent); }
+.assign-C2 { background:var(--assign-t2-bg); color:var(--accent); }
+.assign-none { color:var(--text-faint); background:transparent; }
+/* 战斗试炼卡片：点遭遇图标弹出 5 选 1 面板，交互与生活试炼的技能图标一致 */
+.trial-skill-icon.combat-enc-icon { display:flex; align-items:center; justify-content:center; }
+.skill-picker-popup.combat-picker .skill-option svg { border-radius:4px; }
+.detail-grid.cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
 
 /* Equipment cell */
 .equip-cell { width:36px; height:36px; position:relative; cursor:pointer; border:1px solid var(--border); border-radius:4px; display:flex; align-items:center; justify-content:center; }
@@ -266,7 +295,7 @@ table.member-table td.assign-cell svg { width:22px; height:22px; background:var(
 .equip-cell .own-badges .refine-star { color:#e8b339; font-size:11px; line-height:1; }
 
 /* Skill picker popup */
-.skill-picker-popup { position:absolute; background:var(--modal-bg); border:1px solid var(--border); border-radius:8px; padding:8px; z-index:200; display:grid; grid-template-columns:repeat(5,1fr); gap:6px; box-shadow:0 4px 12px var(--shadow); }
+.skill-picker-popup { position:fixed; background:var(--modal-bg); border:1px solid var(--border); border-radius:8px; padding:8px; z-index:200; display:grid; grid-template-columns:repeat(5,1fr); gap:6px; box-shadow:0 4px 12px var(--shadow); }
 .skill-picker-popup .skill-option { width:36px; height:36px; cursor:pointer; border:2px solid transparent; border-radius:6px; background:var(--icon-tile); }
 .skill-picker-popup .skill-option:hover { border-color:var(--accent); }
 .skill-picker-popup .skill-option svg { width:100%; height:100%; }

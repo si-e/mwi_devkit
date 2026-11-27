@@ -285,8 +285,22 @@ def main():
     else:
         print('WARNING: house_sprite.svg not found, house room icons will be missing')
 
-    # Combine: skill icons, equipment icons, buff icons, guild icons, house icons
-    all_symbols = skill_symbols + equip_symbols + buff_symbols + guild_symbols + house_symbols
+    # Combat trial encounter icons (5 encounters, extracted from the game's combat monsters / misc sprites)
+    combat_icon_path = os.path.join(ASSETS_DIR, 'combat_trial_icons.svg')
+    combat_symbols = []
+    if os.path.exists(combat_icon_path):
+        with open(combat_icon_path, 'r', encoding='utf-8') as f:
+            combat_content = f.read()
+        for cid in re.findall(r'<symbol[^>]*id="([^"]+)"', combat_content):
+            sym = extract_symbol(combat_content, cid)
+            if sym:
+                combat_symbols.append(sym)
+        print(f'Combat encounter icons: {len(combat_symbols)}')
+    else:
+        print('WARNING: combat_trial_icons.svg not found, encounter icons will be missing')
+
+    # Combine: skill icons, equipment icons, buff icons, guild icons, house icons, combat encounter icons
+    all_symbols = skill_symbols + equip_symbols + buff_symbols + guild_symbols + house_symbols + combat_symbols
     svg_block = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none">\n' + '\n'.join(all_symbols) + '\n</svg>'
 
     # Build EQUIP_ICONS JS

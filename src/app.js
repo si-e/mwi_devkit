@@ -8,20 +8,33 @@ const I18N = {
     exportSuccess:'已导出',
     importFormatUnknown:'无法识别的 JSON：应为「本计算器导出的备份」「游戏成员 profile 数组」或油猴脚本导出的三份试炼 JSON（资料当前装备 / 生活试炼配装 / 战斗试炼配装）',
     calculate:'计算最优分配', assignCol:'分配', nameCol:'角色名', maxMembers:'人数上限',
-    mlMember:'成员', mlLevel:'等级', mlWorkload:'工作量',
+    combatTrial:'战斗试炼', combatSlotsAuto:'由战斗营地决定',
+    combatSlotsFromCamp:'战斗营地 Lv{level}：{base} + {level}×{per} = {cap}',
+    combatPower:'战力', combatTeamPower:'队伍战力', combatRole:'职业', combatPosition:'定位',
+    combatLevel:'战斗等级',
+    combatMemberSection:'战斗试炼', combatTank:'坦', combatDps:'伤', combatSupport:'辅',
+    combatCoverage:'坦克 {t} / 伤害 {d} / 辅助 {s}',
+    combatPosStat:'定位', combatPosDps:'伤害输出', combatPosSupport:'辅助', combatPosTank:'坦克', combatPosNone:'未选择',
+    combatCounter:'克制占优 {good} 人 · 被克制 {bad} 人',
+    combatEncPickerTip:'点击切换遭遇类型',
+    combatNoSim:'静态战力评分，不模拟战斗过程；战斗层数与公会点数未计入',
+    combatLifeCol:'生活', combatBattleCol:'战斗', combatAssignTip:'左：生活试炼分配；右：战斗试炼分配',
+    mlMember:'成员', mlLevel:'生活等级', mlWorkload:'工作量',
     mlWorkloadTip:'该成员在本场试炼中按团队推进时间轴累计贡献的分数：各阶段「期望秒产出 × 该阶段耗时」之和。',
-    topSkillCol:'主力专业', topSkillTip:'该成员等级最高的 3 个专业（等级 0 不列出）：技能图标 + 等级 + 该专业当前使用的工具；无工具时显示空心框。悬停可看名称与强化等级。',
+    topSkillCol:'生活专业', topSkillTip:'该成员等级最高的 3 个生活专业（等级 0 不列出）：技能图标 + 等级 + 该专业当前使用的工具；无工具时显示空心框。悬停可看名称与强化等级。',
     mainHandCol:'主手', mainHandTip:'主手战斗武器；悬停可看名称与强化等级。',
+    combatSpecCol:'战斗专业', combatSpecTip:'战斗能力图标（按主手武器对应防御 / 近战 / 远程 / 魔法）+ 战斗等级 + 主手武器 + 定位。职业与定位在导入成员资料时按主手自动分配，定位可手动调整。',
     noToolEquipped:'未选择工具', noMainHand:'未选择主手武器',
     trialSlotsAuto:'由生活营地决定', trialSlotsFromCamp:'生活营地 Lv{level}：{base} + {level}×{per} = {cap}',
     noAssign:'(暂无分配)', noMembers:'暂无成员数据，请添加成员或导入 JSON',
     totalFinalLv:'总最终等级', totalPasses:'总通关', totalTokens:'总代币', assigned:'已分配', unassigned:'未分配',
     guildPoints:'获得公会点数',
-    guildPointsTip:'基础点数总和 {base} × (1 + 建造者殿堂 Lv{builderLv} × 2% = +{builderPct}%) = {points}\n公会点数归公会所有，用于升级建筑与神龛。\n本计算器只模拟 4 场生活试炼；游戏每周还有 2 场战斗试炼（首层 400、之后每层 200）未计入。',
+    guildPointsTip:'基础点数总和 {base} × (1 + 建造者殿堂 Lv{builderLv} × 2% = +{builderPct}%) = {points}\n公会点数归公会所有，用于升级建筑与神龛。\n本计算器只模拟 4 场生活试炼；游戏每周另有 2 场战斗试炼（首层 400、之后每层 200）已完成分配，但战斗过程与奖励未计入。',
     totalTokensTip:'总代币 = 每位符合条件成员的代币：0.5 × 基础点数总和 {base} × (1 + 金库 Lv{treasuryLv} × 2% = +{treasuryPct}%) = {member}\n报名至少一场试炼的成员额外 +50% = {bonus}，合计 {total}\n各试炼卡里的「代币」是该试炼的基础点数（生活：首层 200、之后每层 100，未完成层按进度最多给一半）。',
     trialPointsTip:'与游戏内显示口径一致：基础点数（首层 200、之后每层 100，未完成层按进度最多一半）× (1 + 建造者殿堂加成)。',
     trialTokensTip:'该试炼的基础公会点数（生活：首层 200、之后每层 100；未完成层按进度最多给一半）。汇总栏「总代币」= 0.5 × 各试炼基础点数合计 × (1 + 金库加成)。',
     unassignedTitle:'未分配成员',
+    unassignedLife:'生活试炼 未分配成员', unassignedCombat:'战斗试炼 未分配成员', unassignedBoth:'都未分配成员',
     deleteBtn:'删', selectEquip:'选择装备', searchEquip:'搜索装备...',
     enhanceLevel:'强化等级', clear:'清除', cancel:'取消', confirm:'确认',
     noEquip:'未选择装备', passes:'次通关', people:'人', offlineMode:'离线模式',
@@ -49,13 +62,13 @@ const I18N = {
     reach:'到达', tokens:'点数', currentLevelNeeds:'当前等级所需分数', cumulativePts:'累计分数',
     finalRatio:'最终比例', targetLevel:'通关目标', cumulativeTime:'累计', singlePassTime:'单关',
     stageLevel:'阶段',
-    trial:'试炼', language:'中/EN', themeTip:'切换深色 / 浅色主题',
+    trial:'生活试炼', language:'中/EN', themeTip:'切换深色 / 浅色主题',
     globalBuffs:'全局加成',
     globalBuffsTip:'手动输入你所在服务器/账号的社区大厅全局 buff 等级：0 = 无 buff，1~20 级启用。加成 = 19.5 + 等级×0.5（%），仅本地保存，每个玩家按自己实际情况填。',
     guildBuildings:'公会建筑', guildBuildingsTip:'对齐游戏 23 座建筑（上限 20 级），仅在本公会试炼期间生效。生活类/战斗类建筑为对应技能提供 +2 有效等级；功能建筑不影响试炼层数。建筑等级为公会全局，会随共享数据一起上传。',
     guildShrinePerMember:'神龛(个人)', guildShrinePerMemberTip:'神龛是「个人持久化数据」：逐成员填写，随共享数据一起上传。每座神龛分「生活」与「战斗」两种变体：生活增益计入生活试炼推演（力量 效率+0.5%/级、节奏 动作速度+0.5%/级、精神 精华掉率+2%/级、稀有 稀有掉率+1%/级、学者 智慧+0.5%/级）；战斗增益（力量 伤害+0.3%/级、节奏 攻击/施法速度+0.4%/级、精神 生命/法力上限+1%/级 等）为后续战斗试炼预留，暂不计入推演。',
     shrineKindSkilling:'生活', shrineKindCombat:'战斗',
-    shrineCombatOnly:'仅影响战斗试炼（暂未模拟）',
+    shrineCombatOnly:'仅影响战斗试炼（静态战力评分）',
     houseRoomsCol:'房屋', houseRoomsTip:'房屋房间是「个人持久化数据」：逐成员填写等级，随共享数据一起上传。生活房间（奶牛棚/花园/木棚 等 效率+1.5%/级；天文台 动作速度+1%/级、强化成功率+0.05%/级）计入生活试炼推演；战斗房间（道场/军械库/健身房 等）为后续战斗试炼预留。数值取自游戏 houseRoomDetailMap。',
     houseRoomsSkilling:'生活', houseRoomsCombat:'战斗',
     guildBuildingsUtility:'功能建筑', guildBuildingsLife:'生活类建筑', guildBuildingsCombat:'战斗类建筑',
@@ -66,6 +79,7 @@ const I18N = {
     memberDetail:'成员详情', detailBtn:'详情',
     memberDetailTip:'成员的「专业等级 / 装备 / 房屋 / 神龛 / 成就」等全部个人数据都在详情弹窗里编辑（点该行「详情」按钮），随共享数据一起上传；不影响试炼推演的项显示为灰色。',
     detailSkillSec:'专业等级', detailEquipSec:'装备', detailShrineSec:'神龛', detailAchSec:'成就完成', detailHouseSec:'房屋',
+    detailSkillLifeRow:'生活', detailSkillCombatRow:'战斗',
     detailShrineSkillingRow:'生活类', detailShrineCombatRow:'战斗类',
     detailTabProfile:'个人资料', detailTabStats:'生活属性',
     lsSkill:'技能', lsLevel:'等级', lsSuccess:'成功率', lsWork:'工作能力', lsSpeed:'单次速度', lsDouble:'双倍概率',
@@ -131,20 +145,33 @@ const I18N = {
     exportSuccess:'Exported',
     importFormatUnknown:'Unrecognized JSON: expected a calculator backup, a members profile array, or one of the 3 trial exports (profile gear / skilling loadouts / combat loadouts)',
     calculate:'Calculate', assignCol:'Assign', nameCol:'Name', maxMembers:'Max',
-    mlMember:'Member', mlLevel:'Lv', mlWorkload:'Workload',
+    combatTrial:'Combat Trial', combatSlotsAuto:'Set by Combat Encampment',
+    combatSlotsFromCamp:'Combat Encampment Lv{level}: {base} + {level}×{per} = {cap}',
+    combatPower:'Power', combatTeamPower:'Team power', combatRole:'Class', combatPosition:'Positioning',
+    combatLevel:'Combat level',
+    combatMemberSection:'Combat Trial', combatTank:'T', combatDps:'D', combatSupport:'S',
+    combatCoverage:'Tanks {t} / Damage {d} / Support {s}',
+    combatPosStat:'Positioning', combatPosDps:'Damage', combatPosSupport:'Support', combatPosTank:'Tank', combatPosNone:'Unselected',
+    combatCounter:'Favored {good} · Countered {bad}',
+    combatEncPickerTip:'Click to change the encounter',
+    combatNoSim:'Static power score; combat simulation and combat guild points are not included',
+    combatLifeCol:'Life', combatBattleCol:'Combat', combatAssignTip:'Left: skilling trial. Right: combat trial.',
+    mlMember:'Member', mlLevel:'Life Lv', mlWorkload:'Workload',
     mlWorkloadTip:'Score this member contributes over the trial, summed as expected points per second × time spent in each stage while the team progresses.',
-    topSkillCol:'Top Skills', topSkillTip:'The 3 highest skill levels of this member (level 0 is hidden): skill icon + level + the tool currently used for that skill; an empty box means no tool. Hover for the name and enhancement level.',
+    topSkillCol:'Life Skills', topSkillTip:'The 3 highest life-skill levels of this member (level 0 is hidden): skill icon + level + the tool currently used for that skill; an empty box means no tool. Hover for the name and enhancement level.',
     mainHandCol:'Main Hand', mainHandTip:'Main-hand combat weapon; hover for its name and enhancement level.',
+    combatSpecCol:'Combat Spec', combatSpecTip:'Combat skill icon (defense / melee / ranged / magic, matching the main hand) + combat level + main-hand weapon + positioning. Class and positioning are assigned from the main hand on import; positioning is editable.',
     noToolEquipped:'No tool selected', noMainHand:'No main-hand weapon',
     trialSlotsAuto:'set by Skilling Encampment', trialSlotsFromCamp:'Skilling Encampment Lv{level}: {base} + {level}×{per} = {cap}',
     noAssign:'(None)', noMembers:'No member data. Add members or import JSON.',
     totalFinalLv:'Total Final Lv', totalPasses:'Total Passes', totalTokens:'Total Tokens', assigned:'Assigned', unassigned:'Unassigned',
     guildPoints:'Guild Points Earned',
-    guildPointsTip:'Total base points {base} × (1 + Builder\'s Hall Lv{builderLv} × 2% = +{builderPct}%) = {points}\nGuild Points belong to the guild and fund buildings / shrines.\nOnly the 4 skilling trials are simulated here; the 2 weekly combat trials (400 for the first tier, 200 per extra tier) are not included.',
+    guildPointsTip:'Total base points {base} × (1 + Builder\'s Hall Lv{builderLv} × 2% = +{builderPct}%) = {points}\nGuild Points belong to the guild and fund buildings / shrines.\nOnly the 4 skilling trials are simulated here; the 2 weekly combat trials (400 for the first tier, 200 per extra tier) are assigned but their combat and rewards are not included.',
     totalTokensTip:'Total Tokens = payout for each eligible member: 0.5 × total base points {base} × (1 + Treasury Lv{treasuryLv} × 2% = +{treasuryPct}%) = {member}\nMembers signed up for at least one trial get a further +50% = {bonus}, for a total of {total}\nThe "Tokens" on each trial card is that trial\'s base points (skilling: 200 for the first tier, 100 per extra tier; an unfinished tier pays up to half).',
     trialPointsTip:'Same as in-game display: base points (200 for the first tier, 100 per extra tier, unfinished tier pays up to half) × (1 + Builder\'s Hall bonus).',
     trialTokensTip:'Base Guild Points from this trial (skilling: 200 for the first tier, 100 per extra tier; an unfinished tier pays up to half). Summary "Total Tokens" = 0.5 × sum of all trials\' base points × (1 + Treasury bonus).',
     unassignedTitle:'Unassigned members',
+    unassignedLife:'Skilling unassigned', unassignedCombat:'Combat unassigned', unassignedBoth:'Unassigned in both',
     deleteBtn:'Del', selectEquip:'Select Equipment', searchEquip:'Search equipment...',
     enhanceLevel:'Enhancement Level', clear:'Clear', cancel:'Cancel', confirm:'Confirm',
     noEquip:'No equipment selected', passes:'passes', people:'people', offlineMode:'Offline',
@@ -172,7 +199,7 @@ const I18N = {
     reach:'Reach', tokens:'Points', currentLevelNeeds:'Current level needs', cumulativePts:'Cumulative score',
     finalRatio:'Final ratio', targetLevel:'Clear Target', cumulativeTime:'Total', singlePassTime:'This pass',
     stageLevel:'Stage',
-    trial:'Trial', language:'中/EN', themeTip:'Toggle dark / light theme',
+    trial:'Skilling Trial', language:'中/EN', themeTip:'Toggle dark / light theme',
     globalBuffs:'Global Buffs',
     globalBuffsTip:'Enter your server/account community-hall global buff level: 0 = none, 1~20 = active. Bonus = 19.5 + level×0.5 (%), stored locally only.',
     guildBuildings:'Guild Buildings', guildBuildingsTip:'Aligned with the 23 in-game buildings (max 20), active only during your own guild trials. Life/combat buildings give the matching skill +2 effective levels; utility buildings do not affect trial tiers. Building levels are guild-wide and are uploaded with the shared data.',
@@ -189,6 +216,7 @@ const I18N = {
     memberDetail:'Member Details', detailBtn:'Details',
     memberDetailTip:'All per-member personal data — skill levels, equipment, house rooms, shrines and achievements — is edited in the detail dialog (click Details on the row) and uploads with the shared data. Items that do not affect trials are dimmed.',
     detailSkillSec:'Skill Levels', detailEquipSec:'Equipment', detailShrineSec:'Shrines', detailAchSec:'Achievements', detailHouseSec:'House rooms',
+    detailSkillLifeRow:'Skilling', detailSkillCombatRow:'Combat',
     detailShrineSkillingRow:'Skilling', detailShrineCombatRow:'Combat',
     detailTabProfile:'Profile', detailTabStats:'Life Stats',
     lsSkill:'Skill', lsLevel:'Level', lsSuccess:'Success', lsWork:'Work Power', lsSpeed:'Action Time', lsDouble:'Double Chance',
@@ -262,7 +290,7 @@ function lifeSlotLabel(slot) {
 const SKILL_KEYS = ['milking','foraging','woodcutting','cheesesmithing','crafting','tailoring','cooking','brewing','alchemy','enhancing'];
 const EQUIP_TYPES = ['主手','副手','头部','身体','手部','腿部','脚部','项链','耳环','戒指','袋子','背部','挤奶工具','采摘工具','伐木工具','奶酪锻造工具','制作工具','缝纫工具','烹饪工具','冲泡工具','炼金工具','强化工具'];
 const TOOL_SKILL_MAP = {'挤奶工具':'milking','采摘工具':'foraging','伐木工具':'woodcutting','奶酪锻造工具':'cheesesmithing','制作工具':'crafting','缝纫工具':'tailoring','烹饪工具':'cooking','冲泡工具':'brewing','炼金工具':'alchemy','强化工具':'enhancing'};
-// 反查：技能 id → 对应生活工具槽位（主表「主力专业」列要顺着专业找工具）
+// 反查：技能 id → 对应生活工具槽位（主表「生活专业」列要顺着专业找工具）
 const SKILL_TOOL_SLOT = (function(){ const m = {}; for (const s in TOOL_SKILL_MAP) m[TOOL_SKILL_MAP[s]] = s; return m; })();
 // 装备分三区：「生活装备」（纯生活件，勾选制）、「生活 · 战斗两用」（一槽一件，配装制）、
 // 「战斗装备 + 生活工具」（一槽一件，配装制）。后两区都走同一个 openEquipPicker 选择器。
@@ -298,6 +326,92 @@ const GUILD_POINTS_BONUS_PER_LEVEL = 0.02, GUILD_TOKEN_BONUS_PER_LEVEL = 0.02;
 // 顺序按需求写死：主手 / 副手 / 头部 / 身体 / 腿部 / 手部 / 脚部 / 背部（腿部与手部相对 EQUIP_TYPES 互换）。
 const COMBAT_EQUIP_SLOTS = ['主手','副手','头部','身体','腿部','手部','脚部','背部'];
 
+// === 战斗试炼（静态战力分配，不模拟战斗过程）===
+// 每周 2 场，每场对上 5 种遭遇之一。遭遇与职业克制表来自
+// data/公会试炼历史安排数据表格/ 各周 xlsx 的「boss | 克制 | 被克制」区：
+//   bad  = 该遭遇克制的职业（派去吃亏，评分折减）
+//   good = 克制该遭遇的职业（派去占优，评分加成）
+// 这是启发式权重，不是游戏硬规则；历史表里刺猬一行与当周实际安排略有出入，按原表保留。
+const NUM_COMBAT_TRIALS = 2;
+const COMBAT_ENCOUNTERS = [
+  { key:'badger',    zh:'獾',     en:'Badger',    bad:['crossbow','bow','gun'],      good:['water','fire','natural'] },
+  { key:'chameleon', zh:'变色龙', en:'Chameleon', bad:['water','fire','natural'],   good:['sword','hammer','shield'] },
+  { key:'jellyfish', zh:'水母',   en:'Jellyfish', bad:['sword','hammer','shield'],  good:['crossbow','bow','gun'] },
+  { key:'hedgehog',  zh:'刺猬',   en:'Hedgehog',  bad:['water','natural','hammer'], good:['fire','gun'] },
+  { key:'swarm',     zh:'虫群',   en:'Swarm',     bad:['gun'],                     good:['crossbow','bow','water','fire','natural','sword','hammer','shield'] }
+];
+// 职业（对应历史表格 Occupation 列）与默认定位。自然法师默认输出，可手动切成辅助治疗。
+const COMBAT_ROLES = [
+  { key:'crossbow', zh:'弩',   en:'Crossbow',   pos:'dps' },
+  { key:'bow',      zh:'弓',   en:'Bow',        pos:'support' },
+  { key:'water',    zh:'水法', en:'Water Mage', pos:'dps' },
+  { key:'fire',     zh:'火法', en:'Fire Mage',  pos:'dps' },
+  { key:'hammer',   zh:'锤',   en:'Hammer',     pos:'dps' },
+  { key:'gun',      zh:'枪',   en:'Spear',      pos:'dps' },
+  { key:'sword',    zh:'剑',   en:'Sword',      pos:'dps' },
+  { key:'shield',   zh:'盾',   en:'Shield',     pos:'tank' },
+  { key:'nanny',    zh:'奶',   en:'Healer',     pos:'support' },
+  { key:'natural',  zh:'自然', en:'Nature',     pos:'dps' },
+  { key:'unknown',  zh:'未知', en:'Unknown',    pos:'dps' }
+];
+// 定位（游戏报名界面的 4 个选项：伤害输出 / 辅助 / 坦克 / 未选择）。
+// 自动推断只产出前 3 种，「未选择」只能手动指定（公会公告里远程职业会选它）。
+const COMBAT_POSITIONS = [
+  { key:'tank',    zh:'坦克',     en:'Tank' },
+  { key:'dps',     zh:'伤害输出', en:'Damage' },
+  { key:'support', zh:'辅助',     en:'Support' },
+  { key:'none',    zh:'未选择',   en:'Unselected' }
+];
+// 战斗技能等级：游戏 profile.characterSkills 里的 7 项（/skills/<key>）。
+// 战斗等级由它们按游戏公式推导，见 combatLevelOf()。
+const COMBAT_SKILL_KEYS = ['stamina','intelligence','attack','defense','melee','ranged','magic'];
+const COMBAT_SKILL_LABELS = {
+  stamina:{zh:'耐力',en:'Stamina'}, intelligence:{zh:'智力',en:'Intelligence'},
+  attack:{zh:'攻击',en:'Attack'}, defense:{zh:'防御',en:'Defense'},
+  melee:{zh:'近战',en:'Melee'}, ranged:{zh:'远程',en:'Ranged'}, magic:{zh:'魔法',en:'Magic'}
+};
+function combatSkillLabel(key) { const d = COMBAT_SKILL_LABELS[key]; return d ? (state.lang === 'en' ? d.en : d.zh) : key; }
+function combatEncounter(key) { return COMBAT_ENCOUNTERS.find(e => e.key === key) || COMBAT_ENCOUNTERS[0]; }
+function combatRoleDef(key) { return COMBAT_ROLES.find(r => r.key === key) || COMBAT_ROLES[COMBAT_ROLES.length-1]; }
+function combatPositionDef(key) { return COMBAT_POSITIONS.find(p => p.key === key) || COMBAT_POSITIONS[1]; }
+function combatLabel(def) { return state.lang === 'en' ? def.en : def.zh; }
+function combatEncounterLabel(key) { return combatLabel(combatEncounter(key)); }
+// 遭遇图标：构建期从游戏的 combat_monsters_sprite / misc_sprite 抽取，id = trial_<key>，viewBox 100×100
+function combatIcon(key, w, h) {
+  return '<svg viewBox="0 0 100 100" style="width:'+w+'px;height:'+h+'px"><use xlink:href="#trial_'+key+'"></use></svg>';
+}
+function combatRoleLabel(key) { return combatLabel(combatRoleDef(key)); }
+function combatPositionLabel(key) { return combatLabel(combatPositionDef(key)); }
+// 主手武器 → 战斗能力图标（skills_sprite 里的 defense / melee / ranged / magic）
+function inferCombatStyle(person) {
+  const mh = String((((person && person.equipment) || {})['主手'] || {}).iconId || '').toLowerCase();
+  if (!mh) return null;
+  const has = keys => keys.some(k => mh.indexOf(k) >= 0);
+  if (has(['bulwark','greatshield','tower_shield','shield','aegis'])) return 'defense';
+  if (has(['crossbow','bow'])) return 'ranged';
+  if (has(['trident','staff','scepter','wand'])) return 'magic';
+  return 'melee';
+}
+// 战斗等级（游戏公式）：0.1×(耐力+智力+攻击+防御+MAX(近战,远程,魔法))
+//                     + 0.5×MAX(攻击,防御,近战,远程,魔法)
+// 用 125 人 profile.characterSkills 校验过，结果与 profile.combatLevel 完全一致，因此不再需要「估算」。
+// parseMemberFromProfile 总会写入 7 项 combatSkills（缺数据时全 0），全 0 不能套公式：
+// 必须回退到 profile 自带的真实 combatLevel，否则整列会错误地显示 0。
+// 界面只显示整数，统一在这里向下取整。
+function combatLevelOf(person) {
+  let level = 0;
+  const s = person && person.combatSkills;
+  if (Array.isArray(s) && s.length === COMBAT_SKILL_KEYS.length) {
+    const v = COMBAT_SKILL_KEYS.map((_, i) => Math.max(0, Number(s[i]) || 0));
+    if (v.some(x => x > 0)) {
+      level = 0.1 * (v[0] + v[1] + v[2] + v[3] + Math.max(v[4], v[5], v[6]))
+            + 0.5 * Math.max(v[2], v[3], v[4], v[5], v[6]);
+    }
+  }
+  if (!(level > 0)) level = Math.max(0, Number(person && person.combatLevel) || 0);
+  return Math.floor(level);
+}
+
 // === State ===
 // 说明：神龛等级是「个人属性」，直接挂在每个成员身上（member.shrines），不再有全局输入。
 //      公会建筑等级是「公会全局」，放在 state.guildBuildings，随共享数据一起上传。
@@ -309,6 +423,9 @@ let state = {
   trials: [{skill:0,max:20},{skill:1,max:20},{skill:2,max:20},{skill:3,max:20}],
   assignment: null,
   result: null,
+  combatTrials: [{encounter:'badger',max:40},{encounter:'jellyfish',max:40}],
+  combatAssignment: null,
+  combatResult: null,
   binId: null,
   isShared: false,
   deletedIds: [],
@@ -864,6 +981,17 @@ function sanitizeTrials() {
     && state.trials.every(function(c){ return c && Number.isInteger(c.skill) && c.skill >= 0 && c.skill < SKILL_KEYS.length; });
   if (!valid) state.trials = [{skill:0,max:20},{skill:1,max:20},{skill:2,max:20},{skill:3,max:20}];
 }
+// 战斗试炼配置：人数上限始终由战斗营地等级派生；遭遇类型越界/缺槽时自愈为默认两场。
+function applyCombatTrialCaps() {
+  if (!Array.isArray(state.combatTrials) || state.combatTrials.length !== NUM_COMBAT_TRIALS) {
+    state.combatTrials = [{encounter:'badger',max:40},{encounter:'jellyfish',max:40}];
+  }
+  const cap = combatTrialCap();
+  for (const cfg of state.combatTrials) {
+    if (!COMBAT_ENCOUNTERS.some(e => e.key === cfg.encounter)) cfg.encounter = COMBAT_ENCOUNTERS[0].key;
+    cfg.max = cap;
+  }
+}
 // === 个人神龛（5 座 × 生活/战斗 = 10 个槽位，成员级个人持久化数据）===
 // 生活变体计入生活试炼推演（仅 力量=效率、节奏=动作速度）；
 // 战斗变体为后续战斗试炼预留，不并入 combined（由 computeCombatBonuses 聚合）。
@@ -1372,6 +1500,180 @@ function runAssignment(people, cfgs) {
     pointsMult:mult.pointsMult,tokenMult:mult.tokenMult,assignment};
 }
 
+// === 战斗试炼分配（静态评分，不模拟战斗过程）===
+// 链路：成员战力（战斗等级 + 装备 + 战斗加成）× 职业克制 × 定位权重
+//      → 队伍原始战力 ÷ 人数膨胀 (1+1%N)(1+2%N) × 定位覆盖系数（缺坦克/缺奶折减）
+// 目标 = 2×min(两队有效战力) + 0.25×总和，短板优先且兼顾总量，对应「两场层数之和」。
+// 以后若做真实战斗模拟，只需替换 combatTeamScore/combatObjective，下面的搜索框架不动。
+
+// 从主手武器推断职业（历史表格没有逐人职业名单，只给了按职业分组的规则）。
+// 主手为 auto 时生效；成员详情里手动选过职业就以手动值为准。
+function inferCombatRole(person) {
+  const eq = (person && person.equipment) || {};
+  const mh = String((eq['主手'] || {}).iconId || '').toLowerCase();
+  const oh = String((eq['副手'] || {}).iconId || '').toLowerCase();
+  const has = (s, keys) => keys.some(k => s.indexOf(k) >= 0);
+  if (has(oh, ['tome_of_healing','healing_tome'])) return 'nanny';
+  if (has(mh, ['crossbow'])) return 'crossbow';          // 必须先于 bow
+  if (has(mh, ['bow'])) return 'bow';
+  if (has(mh, ['bulwark','greatshield','tower_shield','shield','aegis'])) return 'shield';
+  if (has(mh, ['trident','staff','scepter','wand'])) {
+    if (has(mh, ['frost','ice','rippling','tide','water','aqua'])) return 'water';
+    if (has(mh, ['infernal','fire','flame','blazing','ember'])) return 'fire';
+    if (has(mh, ['nature','blooming','verdant','bloom'])) return 'natural';
+    return 'water';
+  }
+  if (has(mh, ['flail','bludgeon','hammer','mace','maul','club'])) return 'hammer';
+  if (has(mh, ['spear','glaive','halberd','slasher','pike','lance'])) return 'gun';
+  if (has(mh, ['sword','blade','saber','rapier','scimitar'])) return 'sword';
+  return 'unknown';
+}
+// 职业一律从主手自动推断（界面不再提供职业字段/手动覆盖）；只有定位允许手动调整。
+function memberCombatRole(person) {
+  return inferCombatRole(person);
+}
+function memberCombatPosition(person) {
+  const manual = person && person.combatPosition;
+  if (manual && combatPositionDef(manual).key === manual) return manual;
+  return combatRoleDef(memberCombatRole(person)).pos;   // 自然法师可手动改成 support（辅助治疗）
+}
+function combatMemberMetrics(person) {
+  const role = memberCombatRole(person);
+  const position = memberCombatPosition(person);
+  const cb = computeCombatBonuses(person);
+  const eq = person.equipment || {};
+  let gear = 0;
+  for (const slot of COMBAT_EQUIP_SLOTS) {
+    const it = eq[slot];
+    if (!it || !it.iconId) continue;
+    gear += (Number(equipItemLevel(it.iconId)) || 0) / 100 + (Number(it.enhance) || 0) / 10;
+  }
+  const combatLevel = combatLevelOf(person);
+  const mult = 1 + (cb.damageBonus || 0) + 0.5 * (cb.attackSpeedBonus || 0) + 0.5 * (cb.castSpeedBonus || 0);
+  return { role:role, position:position, power:Math.max(0, (combatLevel + gear) * Math.max(0.05, mult)),
+           combatLevel:combatLevel, style:inferCombatStyle(person) };
+}
+function combatTeamScore(list, encKey) {
+  const N = list.length;
+  if (!N) return { score:0, raw:0, N:0, tanks:0, supports:0, dps:0, none:0, buffed:0, debuffed:0, coverage:0.7 };
+  const enc = combatEncounter(encKey);
+  let raw = 0, tanks = 0, supports = 0, dps = 0, none = 0, buffed = 0, debuffed = 0;
+  for (const m of list) {
+    let k = 1;
+    if (enc.good.indexOf(m.role) >= 0) { k *= 1.25; buffed++; }
+    if (enc.bad.indexOf(m.role) >= 0)  { k *= 0.80; debuffed++; }
+    const posW = m.position === 'tank' ? 0.55 : m.position === 'support' ? 0.70 : 1.0;
+    raw += m.power * k * posW;
+    if (m.position === 'tank') tanks++;
+    else if (m.position === 'support') supports++;
+    else if (m.position === 'none') none++;
+    else dps++;
+  }
+  // 文档：每位参与者使怪物 HP +1%、攻速与施法速度 +2%（技能急速 +2/人暂不折算）
+  const difficulty = (1 + 0.01 * N) * (1 + 0.02 * N);
+  const coverage = 0.70 + 0.15 * Math.min(1, tanks / 1) + 0.15 * Math.min(1, supports / 2);
+  return { score:raw / difficulty * coverage, raw:raw, N:N, tanks:tanks, supports:supports,
+           dps:dps, none:none, buffed:buffed, debuffed:debuffed, coverage:coverage };
+}
+function combatObjective(a, b) { return 2 * Math.min(a.score, b.score) + 0.25 * (a.score + b.score); }
+
+function runCombatAssignment(people, cfgs) {
+  const P = people.length;
+  const mm = people.map(combatMemberMetrics);
+  const cap = cfgs.map(c => Math.max(1, Number(c.max) || combatTrialCap()));
+  const lists = [[], []];
+  const assignment = new Array(P).fill(-1);
+  const cur = [null, null];
+  const setScore = j => { cur[j] = combatTeamScore(lists[j].map(i => mm[i]), cfgs[j].encounter); };
+  const objective = () => combatObjective(cur[0], cur[1]);
+  const move = (p, newT) => {
+    const oldT = assignment[p];
+    if (oldT >= 0) { const i = lists[oldT].indexOf(p); if (i >= 0) lists[oldT].splice(i, 1); }
+    if (newT >= 0) lists[newT].push(p);
+    assignment[p] = newT;
+    if (oldT >= 0) setScore(oldT);
+    if (newT >= 0 && newT !== oldT) setScore(newT);
+  };
+  // 初始：战力降序蛇形分到两场；没有任何战斗数据的人不参加
+  const order = Array.from({length:P}, (_, i) => i).sort((a, b) => mm[b].power - mm[a].power);
+  for (let k = 0; k < order.length; k++) {
+    const p = order[k];
+    if (mm[p].power <= 0) continue;
+    let dest = -1;
+    if (lists[k % 2].length < cap[k % 2]) dest = k % 2;
+    else if (lists[1 - k % 2].length < cap[1 - k % 2]) dest = 1 - k % 2;
+    if (dest >= 0) { lists[dest].push(p); assignment[p] = dest; }
+  }
+  setScore(0); setScore(1);
+  // 局部搜索：移动/踢出 → 跨场交换 → 候选池替换（与生活试炼同一套邻域，满员时靠第 3 步换人）
+  let improved = true, guard = 0;
+  while (improved && guard++ < 60) {
+    improved = false;
+    for (let p = 0; p < P; p++) {
+      const oldT = assignment[p], before = objective();
+      let best = oldT, bestVal = before;
+      for (const newT of [-1, 0, 1]) {
+        if (newT === oldT) continue;
+        if (newT >= 0 && (lists[newT].length >= cap[newT] || mm[p].power <= 0)) continue;
+        move(p, newT);
+        const val = objective();
+        move(p, oldT);
+        if (val > bestVal + 1e-9) { bestVal = val; best = newT; }
+      }
+      if (best !== oldT) { move(p, best); improved = true; }
+    }
+    for (let p = 0; p < P; p++) {
+      const tp = assignment[p]; if (tp < 0) continue;
+      const before = objective(); let bestQ = -1, bestVal = before;
+      for (let q = 0; q < P; q++) {
+        const tq = assignment[q];
+        if (tq < 0 || tq === tp) continue;
+        const ip = lists[tp].indexOf(p), iq = lists[tq].indexOf(q);
+        if (ip < 0 || iq < 0) continue;
+        lists[tp][ip] = q; lists[tq][iq] = p;
+        assignment[p] = tq; assignment[q] = tp; setScore(tp); setScore(tq);
+        const val = objective();
+        lists[tp][ip] = p; lists[tq][iq] = q;
+        assignment[p] = tp; assignment[q] = tq; setScore(tp); setScore(tq);
+        if (val > bestVal + 1e-9) { bestVal = val; bestQ = q; }
+      }
+      if (bestQ >= 0) {
+        const tq = assignment[bestQ], ip = lists[tp].indexOf(p), iq = lists[tq].indexOf(bestQ);
+        lists[tp][ip] = bestQ; lists[tq][iq] = p;
+        assignment[p] = tq; assignment[bestQ] = tp; setScore(tp); setScore(tq);
+        improved = true;
+      }
+    }
+    for (let p = 0; p < P; p++) {
+      if (assignment[p] >= 0 || mm[p].power <= 0) continue;
+      const before = objective(); let best = null, bestVal = before;
+      for (let j = 0; j < NUM_COMBAT_TRIALS; j++) {
+        for (let k = 0; k < lists[j].length; k++) {
+          const q = lists[j][k];
+          lists[j][k] = p; assignment[p] = j; assignment[q] = -1; setScore(j);
+          const val = objective();
+          lists[j][k] = q; assignment[p] = -1; assignment[q] = j; setScore(j);
+          if (val > bestVal + 1e-9) { bestVal = val; best = { j:j, k:k, q:q }; }
+        }
+      }
+      if (best) {
+        lists[best.j][best.k] = p; assignment[p] = best.j; assignment[best.q] = -1;
+        setScore(best.j); improved = true;
+      }
+    }
+  }
+  const cache = [0, 1].map(j => {
+    const list = lists[j].map(i => ({ person:people[i], metrics:mm[i] }));
+    list.sort((a, b) => (b.metrics.power - a.metrics.power) || a.person.name.localeCompare(b.person.name, 'zh-Hans-CN'));
+    return { list:list, score:cur[j], encounter:cfgs[j].encounter, max:cap[j] };
+  });
+  const ids = new Set();
+  for (const c of cache) for (const e of c.list) ids.add(e.person.id);
+  return { cache:cache, assignment:assignment,
+           unassigned:people.filter(p => !ids.has(p.id)),
+           objective:objective(), rounds:guard };
+}
+
 // === SVG Helper ===
 function svgIcon(id, w, h) {
   return '<svg viewBox="0 0 50 50" style="width:'+w+'px;height:'+h+'px"><use xlink:href="#'+id+'"></use></svg>';
@@ -1409,11 +1711,11 @@ function addBonusByType(out, type, amt, skillId) {
 function renderTableHeader() {
   const thead = document.getElementById('member-thead');
   let html = '<tr>';
-  html += '<th class="assign-col">'+t('assignCol')+'</th>';
+  html += '<th class="assign-col" title="'+escHtml(t('combatAssignTip'))+'">'+t('assignCol')+'<span style="font-weight:400;color:var(--text-faint);font-size:10px"> '+escHtml(t('combatLifeCol'))+' / '+escHtml(t('combatBattleCol'))+'</span></th>';
   html += '<th class="name-col">'+t('nameCol')+'</th>';
-  // 主表保留两列速览信息：等级最高的 3 个专业（含对应工具）与主手战斗武器
+  // 主表两列速览：生活专业（最高 3 项 + 工具）与战斗专业（能力图标 / 战斗等级 / 主手 / 定位）
   html += '<th class="topskill-col" title="'+escHtml(t('topSkillTip'))+'">'+t('topSkillCol')+'</th>';
-  html += '<th class="mainhand-col" title="'+escHtml(t('mainHandTip'))+'">'+t('mainHandCol')+'</th>';
+  html += '<th class="combatspec-col" title="'+escHtml(t('combatSpecTip'))+'">'+t('combatSpecCol')+'</th>';
   // 专业等级(10) / 装备(22) / 房屋(17) / 神龛(10) / 成就(6) 全部个人数据已移入「详情」弹窗（见 openMemberDetail）
   html += '<th class="detail-col">'+t('detailBtn')+'</th>';
   html += '<th></th>';
@@ -1488,7 +1790,14 @@ function renderTrialCards() {
     .replace('{base}', GUILD_BUILDING_SKILLING_BASE_CAP)
     .replace('{per}', GUILD_BUILDING_SKILLING_SLOTS_PER_LEVEL)
     .replace('{cap}', skillingTrialCap());
-  container.innerHTML = state.trials.map((cfg, j) => {
+  applyCombatTrialCaps();
+  const capCombatLv = Math.max(0, Math.min(GUILD_BUILDING_MAX_LEVEL, Math.floor(Number((state.guildBuildings||{}).combat_encampment) || 0)));
+  const combatCapHtml = t('combatSlotsFromCamp')
+    .replace('{level}', capCombatLv)
+    .replace('{base}', GUILD_BUILDING_COMBAT_BASE_CAP)
+    .replace('{per}', GUILD_BUILDING_COMBAT_SLOTS_PER_LEVEL)
+    .replace('{cap}', combatTrialCap());
+  const lifeHtml = state.trials.map((cfg, j) => {
     let memberListHtml = '';
     let resultHtml = '';
     if (state.result && state.result.cache[j]) {
@@ -1553,36 +1862,135 @@ function renderTrialCards() {
       resultHtml+
     '</div>';
   }).join('');
+  container.innerHTML = lifeHtml;
+  // 战斗试炼单独一行，不与 4 张生活试炼卡混排
+  const combatWrap = document.getElementById('combat-trial-cards');
+  if (combatWrap) combatWrap.innerHTML = renderCombatCardsHtml(combatCapHtml);
+}
+
+// 两张战斗试炼卡片：表头（点遭遇图标切换）/ 人数上限 / 成员名单 / 定位统计 / 队伍评分。
+function renderCombatCardsHtml(capHtml) {
+  const r = state.combatResult;
+  const unassignedCount = r ? r.unassigned.length : state.members.length;
+  return state.combatTrials.map((cfg, j) => {
+    const c = r && r.cache[j];
+    const list = (c && c.list) ? c.list : [];
+    let memberListHtml = '', resultHtml = '';
+    // 定位统计：伤害输出 / 辅助 / 坦克 / 未选择（后者 = 没报名任何战斗试炼的人 + 本场手动设为「未选择」的人）
+    const counts = { dps:0, support:0, tank:0, none:unassignedCount };
+    for (const e of list) {
+      const p = e.metrics.position;
+      if (p === 'dps' || p === 'support' || p === 'tank') counts[p]++;
+      else counts.none++;
+    }
+    const posStatHtml = '<div class="combat-pos-stat">'
+      + '<div class="cps-title">'+escHtml(t('combatPosStat'))+'</div>'
+      + '<div class="cps-line">'+escHtml(t('combatPosDps'))+': <strong>'+counts.dps+'</strong></div>'
+      + '<div class="cps-line">'+escHtml(t('combatPosSupport'))+': <strong>'+counts.support+'</strong></div>'
+      + '<div class="cps-line">'+escHtml(t('combatPosTank'))+': <strong>'+counts.tank+'</strong></div>'
+      + '<div class="cps-line">'+escHtml(t('combatPosNone'))+': <strong>'+counts.none+'</strong></div>'
+      + '</div>';
+    if (list.length) {
+      const rows = list.map(e => {
+        const m = e.metrics;
+        return '<div class="tml-row">'
+          + '<span class="ml" title="'+escHtml(e.person.name+' · '+t('combatLevel')+' Lv'+m.combatLevel
+              +' · '+t('combatPosition')+' '+combatPositionLabel(m.position))+'">'+escHtml(e.person.name)+'</span>'
+          + '<span class="tml-lv">Lv'+m.combatLevel+'</span>'
+          + '<span class="tml-pos">'+escHtml(combatPositionLabel(m.position))+'</span>'
+          + '</div>';
+      }).join('');
+      memberListHtml = '<div class="tml-head">'
+        + '<span class="ml">'+escHtml(t('mlMember'))+'</span>'
+        + '<span class="tml-lv">'+escHtml(t('combatLevel'))+'</span>'
+        + '<span class="tml-work">'+escHtml(t('combatPosition'))+'</span>'
+        + '</div><div class="tml-body">'+rows+'</div>';
+      const s = c.score;
+      resultHtml = '<div class="trial-result">'
+        + escHtml(t('combatTeamPower'))+': <strong>'+Math.round(s.score).toLocaleString()+'</strong>'
+        + ' &middot; '+list.length+'/'+c.max+escHtml(t('people'))+'<br>'
+        + escHtml(tplFill(t('combatCounter'), {good:s.buffed, bad:s.debuffed}))+'<br>'
+        + '<span style="color:var(--text-faint);font-size:11px">'+escHtml(t('combatNoSim'))+'</span>'
+        + '</div>';
+    }
+    return '<div class="trial-card is-combat-card">'
+      + '<div class="trial-card-header">'
+        + '<div class="trial-skill-icon combat-enc-icon" title="'+escHtml(t('combatEncPickerTip'))+'" onclick="openCombatPicker('+j+',this)">'+combatIcon(cfg.encounter, 36, 36)+'</div>'
+        + '<div class="trial-card-info"><div class="trial-card-title">'+escHtml(t('combatTrial'))+' '+(j+1)+'</div>'
+        + '<div class="trial-skill-name">'+escHtml(combatEncounterLabel(cfg.encounter))+'</div></div>'
+      + '</div>'
+      + '<div class="trial-max-row"><label>'+escHtml(t('maxMembers'))+':</label><span class="trial-max-value">'+cfg.max+'</span>'
+        + '<span class="trial-max-hint" title="'+escHtml(capHtml)+'">'+escHtml(t('combatSlotsAuto'))+'</span></div>'
+      + '<div class="trial-member-list'+(memberListHtml ? ' has-head' : '')+'" data-empty="'+escHtml(t('noAssign'))+'">'+memberListHtml+'</div>'
+      + posStatHtml
+      + resultHtml
+    + '</div>';
+  }).join('');
+}
+// 与生活试炼的「点头像 → 弹图标面板」完全一致：这里弹 5 种遭遇图标。
+function openCombatPicker(idx, elem) {
+  closeSkillPicker();
+  const popup = document.createElement('div');
+  popup.className = 'skill-picker-popup combat-picker';
+  popup.id = 'skill-picker-popup';
+  popup.innerHTML = COMBAT_ENCOUNTERS.map(e =>
+    '<div class="skill-option'+(state.combatTrials[idx].encounter === e.key ? ' selected' : '')+'"'
+      + ' onclick="selectCombatEncounter('+idx+',\''+e.key+'\')" title="'+escHtml(combatLabel(e))+'">'
+      + combatIcon(e.key, 32, 32) + '</div>'
+  ).join('');
+  placeSkillPickerPopup(popup, elem);
+  setTimeout(function(){ document.addEventListener('click', closeSkillPickerOnOutside); }, 0);
+}
+function selectCombatEncounter(idx, key) {
+  if (!state.combatTrials[idx]) return;
+  closeSkillPicker();
+  state.combatTrials[idx].encounter = key;
+  state.combatTrials[idx]._ts = Date.now();
+  if (state.result && state.members.length > 0) calculate();
+  else { renderTrialCards(); renderUnassignedPanel(); }
+  saveData();
 }
 
 // === 未分配成员面板（计算后展示）===
-// 样式与试炼卡片里的成员列表（.trial-member-list）保持一致：逐行名字，不列等级、不给原因、不加说明文字。
-// 位置：作为试炼卡片行的第 5 块窄列（#trial-cards 的最后一个网格项）；
-// 没有未分配成员时整块不渲染，卡片恢复等宽。renderTrialCards 会重写容器 innerHTML，
-// 所以这里每次都新建节点并 append，保证它始终排在 4 张卡片之后。
+// 生活未分配 / 战斗未分配 / 两者都未分配，三段上下堆叠，共用一个与试炼卡等宽的栏。
+// 挂在 #combat-trial-cards 的第 3 列；renderTrialCards() 会重写容器 innerHTML，
+// 所以这里每次都新建节点并 append，保证它始终排在 2 张战斗卡之后。
 function renderUnassignedPanel() {
-  const wrap = document.getElementById('trial-cards');
+  const wrap = document.getElementById('combat-trial-cards');
   if (!wrap) return;
   const old = document.getElementById('unassigned-panel');
   if (old) old.remove();
-  const r = state.result;
-  const list = (r && Array.isArray(r.unassigned)) ? r.unassigned.slice() : [];
-  const show = list.length > 0;
+  const lifeWrap = document.getElementById('trial-cards');
+  // 兼容旧版残留在生活行的面板
+  const oldLife = document.getElementById('combat-unassigned-panel');
+  if (oldLife) oldLife.remove();
+  if (lifeWrap) lifeWrap.classList.remove('has-unassigned');
+
+  const lifeList = (state.result && Array.isArray(state.result.unassigned)) ? state.result.unassigned.slice() : [];
+  const combatList = (state.combatResult && Array.isArray(state.combatResult.unassigned)) ? state.combatResult.unassigned.slice() : [];
+  const combatNames = {};
+  for (const p of combatList) combatNames[String(p.name || '')] = true;
+  const bothList = lifeList.filter(p => combatNames[String(p.name || '')]);
+  const show = lifeList.length > 0 || combatList.length > 0;
   wrap.classList.toggle('has-unassigned', show);
   if (!show) return;
-  list.sort(function(a, b){
-    return String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hans-CN');
-  });
+
+  const section = function(title, list) {
+    list.sort(function(a, b){ return String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hans-CN'); });
+    const rows = list.map(function(p){
+      return '<div class="trial-member-item"><span class="ml">'+escHtml(p.name || '-')+'</span></div>';
+    }).join('');
+    return '<div class="unassigned-seg">'
+      + '<div class="unassigned-head"><span class="unassigned-title">'+escHtml(title)
+      + ' <span class="unassigned-num">'+list.length+'</span> '+escHtml(t('people'))+'</span></div>'
+      + '<div class="trial-member-list">'+rows+'</div></div>';
+  };
   const el = document.createElement('div');
   el.className = 'unassigned-panel';
   el.id = 'unassigned-panel';
-  const rows = list.map(function(p){
-    return '<div class="trial-member-item"><span class="ml">'+escHtml(p.name || '-')+'</span></div>';
-  }).join('');
-  el.innerHTML = '<div class="unassigned-head">'
-    + '<span class="unassigned-title">'+escHtml(t('unassignedTitle'))+' <span class="unassigned-num">'+list.length+'</span> '+escHtml(t('people'))+'</span>'
-    + '</div>'
-    + '<div class="trial-member-list">'+rows+'</div>';
+  el.innerHTML = section(t('unassignedLife'), lifeList)
+    + section(t('unassignedCombat'), combatList)
+    + section(t('unassignedBoth'), bothList);
   wrap.appendChild(el);
 }
 
@@ -1638,27 +2046,35 @@ function renderMemberTable() {
   }
   tbody.innerHTML = state.members.map(p => {
     const assign = state.assignment ? state.assignment[p.id] : -1;
-    const assignClass = assign >= 0 ? 'assign-T'+(assign+1) : 'assign-none';
-    let assignContent;
-    if (assign >= 0) {
-      const skillIdx = state.trials[assign].skill;
-      assignContent = svgIcon(SKILL_KEYS[skillIdx], 22, 22);
+    const cAssign = state.combatAssignment ? state.combatAssignment[p.id] : -1;
+    // 「分配」列并列显示两套独立报名：左生活试炼图标，右战斗试炼徽标（每人可各报 1 场）
+    let lifeContent;
+    if (assign >= 0 && state.trials[assign]) {
+      lifeContent = '<span class="assign-life assign-T'+(assign+1)+'" title="'+escHtml(t('combatLifeCol')+' '+(assign+1)+' · '+skillLabel(state.trials[assign].skill))+'">'
+        + svgIcon(SKILL_KEYS[state.trials[assign].skill], 20, 20) + '</span>';
     } else {
-      assignContent = '-';
+      lifeContent = '<span class="assign-life assign-none">-</span>';
+    }
+    let combatContent;
+    if (cAssign >= 0 && state.combatTrials[cAssign]) {
+      combatContent = '<span class="assign-combat assign-C'+(cAssign+1)+'" title="'+escHtml(t('combatBattleCol')+' '+(cAssign+1)+' · '+combatEncounterLabel(state.combatTrials[cAssign].encounter))+'">'
+        + combatIcon(state.combatTrials[cAssign].encounter, 20, 20) + '</span>';
+    } else {
+      combatContent = '<span class="assign-combat assign-none">-</span>';
     }
     // 专业 / 装备 / 房屋 / 神龛 / 成就 全部个人数据都在「详情」弹窗里编辑（见 openMemberDetail）
     return '<tr>'+
-      '<td class="assign-cell '+assignClass+'">'+assignContent+'</td>'+
+      '<td class="assign-cell" title="'+escHtml(t('combatAssignTip'))+'"><span class="assign-pair">'+lifeContent+combatContent+'</span></td>'+
       '<td class="name-cell"><input type="text" value="'+escHtml(p.name)+'" onchange="updateMemberName('+p.id+',this.value)"></td>'+
       '<td class="topskill-cell" title="'+escHtml(t('topSkillTip'))+'">'+memberTopSkillsHtml(p)+'</td>'+
-      '<td class="mainhand-cell">'+memberMainHandHtml(p)+'</td>'+
+      '<td class="combatspec-cell">'+memberCombatSpecHtml(p)+'</td>'+
       '<td class="detail-cell"><button class="btn btn-sm" onclick="openMemberDetail('+p.id+')">'+t('detailBtn')+'</button></td>'+
       '<td><button class="btn btn-sm btn-danger" onclick="removeMember('+p.id+')">'+t('deleteBtn')+'</button></td>'+
     '</tr>';
   }).join('');
 }
 
-// === 主表「主力专业」/「主手」两列的渲染 ===
+// === 主表「生活专业」/「战斗专业」两列的渲染 ===
 // 成员等级最高的 n 个专业（等级降序，同等级按技能顺序稳定）；等级为 0 的不列出（全 0 → 空数组）
 function memberTopSkills(p, n) {
   const arr = [];
@@ -1678,7 +2094,7 @@ function equipDisplayName(iconId) {
   for (const s in fams) for (const f of fams[s]) if (f.id === base) return familyName(base, f.name);
   return familyName(base);
 }
-// 「主力专业」单元格：3 个胶囊（技能图标 + 等级 + 对应工具图标）
+// 「生活专业」单元格：3 个胶囊（技能图标 + 等级 + 对应工具图标）
 function memberTopSkillsHtml(p) {
   const top = memberTopSkills(p, 3);
   if (!top.length) return '<span class="ts-empty">-</span>';
@@ -1704,6 +2120,23 @@ function memberMainHandHtml(p) {
   const ttl = equipDisplayName(eq.iconId) + ' +' + (eq.enhance||0);
   return '<span class="mini-equip" title="'+escHtml(ttl)+'">'+svgIcon(eq.iconId, 26, 26)
     + '<span class="mini-enh">+'+(eq.enhance||0)+'</span></span>';
+}
+// 「战斗专业」单元格：战斗能力图标（按主手对应防御/近战/远程/魔法）+ 战斗等级 + 主手 + 可改定位。
+// 不用 ts-chip（那是生活专业列的胶囊样式）；职业不再单独出现，一律由主手自动推断。
+function memberCombatSpecHtml(p) {
+  const style = inferCombatStyle(p);
+  const lv = combatLevelOf(p);
+  // 下拉只列 4 个具体定位，不再有「自动推断」；导入资料时已按主手分配好，旧备份由 memberCombatPosition 兜底。
+  const curPos = memberCombatPosition(p);
+  const opts = COMBAT_POSITIONS.map(x => '<option value="'+x.key+'"'+(curPos === x.key ? ' selected' : '')+'>'
+      + escHtml(combatLabel(x)) + '</option>').join('');
+  return '<span class="cs-list" title="'+escHtml(t('combatSpecTip'))+'">'
+    + (style ? '<span class="cs-style">'+svgIcon(style, 18, 18)+'</span>'
+             : '<span class="cs-style is-none" title="'+escHtml(t('noMainHand'))+'">-</span>')
+    + '<span class="cs-lv">'+lv+'</span>'
+    + '<span class="cs-mh">'+memberMainHandHtml(p)+'</span>'
+    + '<select class="cs-pos" title="'+escHtml(t('combatPosition'))+'" onchange="updateMemberCombatPosition('+p.id+',this.value)">'+opts+'</select>'
+    + '</span>';
 }
 
 // === 成员详情弹窗：专业 / 装备 / 房屋 / 神龛 / 成就 等个人数据集中编辑 ===
@@ -1756,7 +2189,7 @@ function renderMemberDetail(id) {
   if (titleEl) titleEl.textContent = (p.name || '') + ' · ' + t('memberDetail');
   const body = document.getElementById('member-detail-body');
   if (!body) return;
-  // 1) 专业等级：10 项（挤奶…强化），逐人可编辑，随共享数据上传
+  // 1) 专业等级：10 项生活技能 + 7 项战斗技能，逐人可编辑，随共享数据上传
   let skillHtml = '';
   for (let s = 0; s < 10; s++) {
     skillHtml += '<label class="detail-item" title="'+escHtml(skillLabel(s))+'">'
@@ -1764,6 +2197,18 @@ function renderMemberDetail(id) {
       + '<span class="di-label">'+escHtml(skillLabel(s))+'</span>'
       + '<input type="number" value="'+(p.levels[s]||0)+'" min="0" max="999" onchange="updateSkillLevel('+p.id+','+s+',this.value)"></label>';
   }
+  let combatSkillHtml = '';
+  COMBAT_SKILL_KEYS.forEach(function(k, i) {
+    const label = combatSkillLabel(k);
+    combatSkillHtml += '<label class="detail-item" title="'+escHtml(label)+'">'
+      + svgIcon(k, 20, 20)
+      + '<span class="di-label">'+escHtml(label)+'</span>'
+      + '<input type="number" value="'+((p.combatSkills||[])[i]||0)+'" min="0" max="999" onchange="updateMemberCombatSkill('+p.id+','+i+',this.value)"></label>';
+  });
+  const skillRowsHtml = '<div class="detail-rows">'
+    + '<div class="detail-row"><span class="detail-row-label">'+escHtml(t('detailSkillLifeRow'))+'</span><div class="detail-grid cols-5">'+skillHtml+'</div></div>'
+    + '<div class="detail-row"><span class="detail-row-label">'+escHtml(t('detailSkillCombatRow'))+'</span><div class="detail-grid cols-5">'+combatSkillHtml+'</div></div>'
+    + '</div>';
   // 2) 装备三区：① 生活装备（勾选制）② 生活·战斗两用（整槽勾选）③ 战斗装备（配装单选）+ 生活工具
   const singleEquipCell = (slot) => {
     const lbl = equipLabel(EQUIP_TYPES.indexOf(slot));
@@ -1855,7 +2300,7 @@ function renderMemberDetail(id) {
   }
   // 区块顺序：专业 → 装备 → 房屋 → 神龛 → 成就完成
   const profileHtml =
-    '<div class="detail-section"><div class="detail-section-title" title="'+escHtml(t('detailSkillTip'))+'">'+escHtml(t('detailSkillSec'))+'</div><div class="detail-grid skill-grid">'+skillHtml+'</div></div>'
+    '<div class="detail-section"><div class="detail-section-title" title="'+escHtml(t('detailSkillTip'))+'">'+escHtml(t('detailSkillSec'))+'</div>'+skillRowsHtml+'</div>'
     + '<div class="detail-section"><div class="detail-section-title" title="'+escHtml(t('detailEquipTip'))+'">'+escHtml(t('detailEquipSec'))+'</div>'
       + '<div class="detail-subtitle" title="'+escHtml(t('lifeEquipTip'))+'">'+escHtml(t('lifeEquipSec'))+'</div>'
       + '<div class="own-rows">'+lifeRows+'</div>'
@@ -2080,6 +2525,11 @@ function renderSummary() {
     + t('totalPasses')+': <span class="summary-num">'+r.grandPasses+'</span> | '
     + t('assigned')+': <span class="summary-num">'+r.grandCount+'/'+state.members.length+'</span>'
     + (r.unassigned.length>0 ? ' | '+t('unassigned')+': <span style="color:var(--danger)">'+r.unassigned.length+'</span>' : '');
+  const cr = state.combatResult;
+  if (cr) {
+    const n = cr.cache.reduce((s, c) => s + c.list.length, 0);
+    bar.innerHTML += ' | '+escHtml(t('combatTrial'))+': <span class="summary-num">'+n+'/'+state.members.length+'</span>';
+  }
 }
 
 function renderAssignmentResults() {
@@ -2246,25 +2696,40 @@ function loadPrefs() {
 }
 
 // === Skill Picker ===
+// 弹框用 fixed + 视口坐标：absolute 会把 getBoundingClientRect() 的视口坐标当成文档坐标，
+// 页面滚动后弹框就跑到别处去了。同时做边界收敛，避免贴边被裁掉。
+function placeSkillPickerPopup(popup, elem) {
+  document.body.appendChild(popup);       // 先入树才能量到实际尺寸
+  const rect = elem.getBoundingClientRect();
+  const w = popup.offsetWidth || 240, h = popup.offsetHeight || 48;
+  const left = Math.max(4, Math.min(rect.left, window.innerWidth - w - 4));
+  let top = rect.bottom + 4;
+  if (top + h > window.innerHeight - 4) top = Math.max(4, rect.top - h - 4);
+  popup.style.left = left + 'px';
+  popup.style.top = top + 'px';
+  // fixed 不跟随锚点滚动：滚动 / 缩放时直接收起，免得停在旧位置
+  window.addEventListener('scroll', closeSkillPickerOnScroll, true);
+  window.addEventListener('resize', closeSkillPickerOnScroll);
+}
+function closeSkillPickerOnScroll() { closeSkillPicker(); }
 function openSkillPicker(trialIdx, elem) {
   closeSkillPicker();
   const popup = document.createElement('div');
   popup.className = 'skill-picker-popup';
   popup.id = 'skill-picker-popup';
-  const rect = elem.getBoundingClientRect();
-  popup.style.left = rect.left + 'px';
-  popup.style.top = (rect.bottom + 4) + 'px';
   popup.innerHTML = SKILL_KEYS.map((sk, s) => {
     const sel = state.trials[trialIdx].skill === s ? ' selected' : '';
     return '<div class="skill-option'+sel+'" onclick="selectTrialSkill('+trialIdx+','+s+')" title="'+skillLabel(s)+'">'+svgIcon(sk,32,32)+'</div>';
   }).join('');
-  document.body.appendChild(popup);
+  placeSkillPickerPopup(popup, elem);
   setTimeout(() => { document.addEventListener('click', closeSkillPickerOnOutside); }, 0);
 }
 function closeSkillPicker() {
   const p = document.getElementById('skill-picker-popup');
   if (p) p.remove();
   document.removeEventListener('click', closeSkillPickerOnOutside);
+  window.removeEventListener('scroll', closeSkillPickerOnScroll, true);
+  window.removeEventListener('resize', closeSkillPickerOnScroll);
 }
 function closeSkillPickerOnOutside(e) {
   const p = document.getElementById('skill-picker-popup');
@@ -2511,6 +2976,24 @@ function updateSkillLevel(id, skillIdx, value) {
   p._ts = Date.now();
   saveData();
   renderMemberDetailIfOpen(id);
+}
+// 战斗技能等级：改 7 项之一 → 战斗等级按公式重算，战斗试炼分配随之刷新
+function updateMemberCombatSkill(id, skillIdx, value) {
+  const p = state.members.find(x => x.id === id); if (!p) return;
+  if (!Array.isArray(p.combatSkills)) p.combatSkills = COMBAT_SKILL_KEYS.map(function(){ return 0; });
+  p.combatSkills[skillIdx] = Math.max(0, parseInt(value) || 0);
+  p._ts = Date.now();
+  saveData();
+  refreshMemberViews(id);
+}
+
+// === 成员战斗定位 ===
+// 职业一律由主手自动推断（不再提供手动选择）；战斗等级由 7 项战斗技能按游戏公式推导（技能等级在详情弹窗可编辑）。
+// 定位在导入资料时按主手分配好，下拉只做手动覆盖（不再有「自动推断」）。
+function updateMemberCombatPosition(id, value) {
+  const p = state.members.find(x => x.id === id); if (!p) return;
+  p.combatPosition = value;
+  p._ts = Date.now(); saveData(); refreshMemberViews(id);
 }// 成员个人数据（神龛 / 成就 / 房屋）改动后：有分配结果就重算，否则重绘主表；再同步刷新已打开的详情弹窗
 function refreshMemberViews(id) {
   if (state.result) calculate(); else { renderMemberTable(); renderSummary(); }
@@ -2561,6 +3044,13 @@ function calculate() {
   state.assignment = {};
   for (let i = 0; i < state.result.assignment.length; i++) {
     state.assignment[state.members[i].id] = state.result.assignment[i];
+  }
+  // 战斗试炼与生活试炼是两套独立报名（每人可各报 1 场），所以并行计算、互不占用名额。
+  applyCombatTrialCaps();
+  state.combatResult = runCombatAssignment(state.members, state.combatTrials);
+  state.combatAssignment = {};
+  for (let i = 0; i < state.combatResult.assignment.length; i++) {
+    state.combatAssignment[state.members[i].id] = state.combatResult.assignment[i];
   }
   const t1 = performance.now();
   renderAssignmentResults();
@@ -2700,6 +3190,13 @@ function parseMemberFromProfile(profile) {
   // 只填空缺、不覆盖已穿戴，也不记录其它库存件。
   fillEmptyCombatFromBag(equipment, profile.characterItems);
   const out = { name, levels, equipment, ownedEquip };
+  // 导入即按主手分配一个具体定位（界面不再提供「自动推断」）。
+  out.combatPosition = combatRoleDef(inferCombatRole(out)).pos;
+  // 战斗等级：7 项战斗技能等级落盘，运行期按游戏公式推导 combatLevelOf()；
+  // 同时保留 profile 自带的 combatLevel 供早期数据兼容（两者数值一致，已用真实资料校验）。
+  out.combatSkills = COMBAT_SKILL_KEYS.map(k => Math.max(0, Number(skillMap[k]) || 0));
+  const clv = Number(profile.combatLevel);
+  if (Number.isFinite(clv) && clv > 0) out.combatLevel = clv;
   // 逐人加成数据：公会成员导出的是完整 profile，可能携带这些字段（成就/房屋 buff 依赖它们）
   if (profile.achievementsValue) out.achievementsValue = profile.achievementsValue;
   if (profile.achievementActionTypeBuffsDict) out.achievementActionTypeBuffsDict = profile.achievementActionTypeBuffsDict;
@@ -2943,6 +3440,9 @@ function importCalculatorDump(dump) {
   if (Array.isArray(src.trials) && src.trials.length) {
     state.trials = src.trials.map(function(x){ return Object.assign({}, x); });
   }
+  if (Array.isArray(src.combatTrials) && src.combatTrials.length === NUM_COMBAT_TRIALS) {
+    state.combatTrials = src.combatTrials.map(function(x){ return Object.assign({}, x); });
+  }
   state.deletedIds = [];   // 名单只增不减 → 旧墓碑（按 id）已无意义，留着反而会误删刚合并进来的成员
   if (src.guildBuildings && typeof src.guildBuildings === 'object') {
     const next = guildBuildingAllKeys().reduce(function(o,k){ o[k]=0; return o; }, {});
@@ -2956,6 +3456,7 @@ function importCalculatorDump(dump) {
   }
   applyTrialCaps();
   sanitizeTrials();
+  applyCombatTrialCaps();
   state.members.forEach(normalizeMemberEquip);
   return { count: state.members.length, stat: stat };
 }
@@ -3011,8 +3512,8 @@ function isBlankValue(v) {
 }
 
 // 技能等级：逐项取较大值。游戏里技能等级只增不减，且空配置里的 0 不能把本地等级刷成 0。
-function mergeSkillLevels(local, fresh) {
-  return SKILL_KEYS.map(function(_, i){
+function mergeSkillLevels(local, fresh, keys) {
+  return (keys || SKILL_KEYS).map(function(_, i){
     const a = Math.max(0, Math.floor(Number((local || [])[i]) || 0));
     const b = Math.max(0, Math.floor(Number((fresh || [])[i]) || 0));
     return Math.max(a, b);
@@ -3060,6 +3561,10 @@ function mergeFlagDict(local, fresh) {
 // 这样「导入一份空配置」只会补进空数据，绝不会把本地已有配置清空。
 function mergeMemberFresh(old, fresh) {
   const levels = mergeSkillLevels(old.levels, fresh.levels);
+  // 7 项战斗技能等级与生活技能一样「只增不减」；两边都没有时保持 undefined，
+  // 让 combatLevelOf() 回退到 profile 原始 combatLevel，而不是误判成全 0。
+  const combatSkills = (Array.isArray(old.combatSkills) || Array.isArray(fresh.combatSkills))
+    ? mergeSkillLevels(old.combatSkills, fresh.combatSkills, COMBAT_SKILL_KEYS) : null;
   const equipment = mergeEquipSlots(old.equipment, fresh.equipment);
   const ownedEquip = mergeOwnedEquip(old.ownedEquip, fresh.ownedEquip);
   const shrines = mergeLevelDict(old.shrines, fresh.shrines);
@@ -3068,15 +3573,20 @@ function mergeMemberFresh(old, fresh) {
   for (const k of Object.keys(fresh || {})) {
     if (k === 'id' || k === '_ts') continue;
     if (k === 'levels' || k === 'equipment' || k === 'ownedEquip' || k === 'shrines'
-        || k === 'houseRooms' || k === 'achievements') continue;
+        || k === 'houseRooms' || k === 'achievements' || k === 'combatSkills') continue;
     // 原始游戏表已物化成 shrines / houseRooms / 全局 guildBuildings，不再逐人复制（撑爆共享 bin）。
     if (k === 'characterHouseRoomMap' || k === 'houseRoomLevels' || k === 'guildBuffLevels'
         || k === '_guildBuildingLevelMap' || k === 'guildBuildingLevelMap') continue;
     if (k === 'name') { if (fresh.name) old.name = String(fresh.name); continue; }
     if (isBlankValue(fresh[k])) continue;   // 空字段不覆盖
+    // 战斗等级与技能等级一样只增不减：导入旧资料不会把本地较高值拉回去
+    if (k === 'combatLevel') { old.combatLevel = Math.max(Number(old.combatLevel) || 0, Number(fresh[k]) || 0); continue; }
+    // 定位是导入时给的默认分配：本地手动改过的优先，别被新导入的推断值覆盖回去
+    if (k === 'combatPosition') { if (!old.combatPosition) old.combatPosition = fresh[k]; continue; }
     old[k] = fresh[k];
   }
   old.levels = levels;
+  if (combatSkills) old.combatSkills = combatSkills;
   old.equipment = equipment;
   old.ownedEquip = ownedEquip;
   old.shrines = shrines;
@@ -3171,6 +3681,15 @@ function importJson() {
           sanitizeTrials();   // 科目数量异常（或历史脏数据）→ 至少保证配置合法
         }
         applyTrialCaps();
+        // 本周的 2 场战斗遭遇也直接来自 roster（key = trial_<encounter>），避免手动选错。
+        const combatKeys = (parsed.trials || []).map(function(x){ return String(x && x.key || ''); })
+          .filter(function(k){ return k.indexOf('trial_') === 0; })
+          .map(function(k){ return k.slice(6); })
+          .filter(function(k){ return COMBAT_ENCOUNTERS.some(function(e){ return e.key === k; }); });
+        if (combatKeys.length === NUM_COMBAT_TRIALS) {
+          state.combatTrials = combatKeys.map(function(k){ return { encounter:k, max:0 }; });
+        }
+        applyCombatTrialCaps();
         await persistAfterImport();
         renderAll();
         if (state.members.length > 0) calculate();
@@ -3413,6 +3932,7 @@ function sharedPayload() {
     guild: state.guild,
     members: state.members,
     trials: state.trials,
+    combatTrials: state.combatTrials,
     deletedIds: state.deletedIds,
     guildBuildings: state.guildBuildings || {},
     guildBuildingsTs: state.guildBuildingsTs || 0
@@ -3457,6 +3977,7 @@ function loadData() {
       if (!Array.isArray(state.deletedIds)) state.deletedIds = [];
       if (!state.guildBuildings) state.guildBuildings = guildBuildingAllKeys().reduce((o,k)=>(o[k]=0,o),{});
       if (!state.guildBuildingsTs) state.guildBuildingsTs = 0;
+      applyCombatTrialCaps();
       return true;
     }
   } catch(e) {}
@@ -3824,6 +4345,10 @@ function bookmarkRuntimeSource(calcUrl) {
         + 'var loc=it.itemLocationHrid||"";var rec={itemHrid:it.itemHrid,enhancementLevel:Number(it.enhancementLevel)||0};'
         + 'if(loc&&loc.indexOf("/item_locations/inventory")<0)wm[loc]=rec;else bag.push(rec)}'
       + 'var prof={sharableCharacter:{name:name},characterSkills:vals(st.characterSkillMap),wearableItemMap:wm,characterItems:bag};'
+      // 战斗等级：游戏 state 里字段名随版本可能不同，按候选顺序取；取不到时计算器
+      // 会优先用 characterSkills 里的 7 项战斗技能按公式推导，两者都没有才显示为 0。
+      + 'var clv=(st.character&&st.character.combatLevel)||st.combatLevel||st.characterCombatLevel||0;'
+      + 'if(Number(clv)>0)prof.combatLevel=Number(clv);'
       // 成就：真实字段是 characterAchievementMap（Map，value={achievementHrid,isCompleted}）。
       // 导入端 normalizeAchievementsMap 需要 {achHrid:bool}，这里归一化成布尔表。
       + 'var achv={};var am=st.characterAchievementMap;if(am){var aa=(am instanceof Map)?Array.from(am.values()):vals(am);'
